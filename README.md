@@ -1,4 +1,4 @@
-# 🏀 Stephen Curry Shot Analysis
+# Stephen Curry Shot Analysis
 ### Probability & Conditional Probability Analysis — 2022-2023 NBA Season
 
 <div align="center">
@@ -15,7 +15,7 @@
 
 ---
 
-## 📋 Table of Contents
+## Table of Contents
 
 - [Executive Summary](#-executive-summary)
 - [Problem Statement](#-problem-statement)
@@ -32,7 +32,7 @@
 
 ---
 
-## 📌 Executive Summary
+## Executive Summary
 
 This project presents a **comprehensive statistical analysis** of Stephen (Steph) Curry's field-goal shooting performance during the 2022-2023 NBA regular season. Using a dataset of **1,434 shot attempts** recorded across the full season, the project applies three core probabilistic frameworks — descriptive statistics, binomial probability, and Bayes' Theorem — to quantify Curry's scoring behaviour and derive forward-looking and retrospective conditional insights.
 
@@ -48,7 +48,7 @@ Conditional probability analysis via **Bayes' Theorem** reveals that when Curry 
 
 ---
 
-## ❓ Problem Statement
+## Problem Statement
 
 In professional basketball, the ability to **predict and interpret a player's shooting performance** has significant implications for game strategy, player development, and team management. Despite the wealth of shot-level data available through modern sports tracking systems, there remains a persistent gap between raw statistics and statistically grounded probabilistic insight.
 
@@ -69,7 +69,7 @@ Answering these questions requires moving beyond simple counting statistics and 
 
 ---
 
-## 📊 Dataset
+## Dataset
 
 ### Overview
 
@@ -117,7 +117,7 @@ The dataset is a **structured shot log** of every field-goal attempt Curry made 
 
 ---
 
-## 💡 Solution Statement
+## Solution Statement
 
 The solution is structured as a **four-stage statistical pipeline**, each stage building on the results of the previous one, transforming raw shot-log data into a comprehensive probabilistic portrait of Curry's shooting performance.
 
@@ -159,7 +159,7 @@ P(2-pointer | Made)  = 0.5320   ← verified by direct counting ✓
 
 ---
 
-## 🏗️ Architecture
+##  Architecture
 
 The analytical architecture follows a **modular, reproducible pipeline** progressing from raw data ingestion through probabilistic output across five distinct layers.
 
@@ -256,7 +256,7 @@ flowchart TD
     %% ── Group 9: RESULTS & DELIVERABLES ──────────────────────────────────────
     subgraph SG_OUTPUT ["  📦  Results & Deliverables  "]
         direction TB
-        I1["📄 Full Report\nCurry_Shot_Analysis_Full_Report.docx"]:::outputStyle
+        I1["📄 Full Report\nCurry_Shot_Analysis_Full_Report.pdf"]:::outputStyle
         I2["🐍 Python Script\ncurry_shots_analysis.py"]:::outputStyle
         I3["📘 README\nREADME.md"]:::outputStyle
     end
@@ -297,7 +297,7 @@ flowchart TD
 
 ---
 
-## 📈 Key Results
+## Key Results
 
 ### Overall Shooting Statistics
 
@@ -332,7 +332,7 @@ flowchart TD
 
 ---
 
-## 🔢 Statistical Methods
+## Statistical Methods
 
 ### 1. Binomial Distribution
 
@@ -341,10 +341,10 @@ Used to model the number of successes *k* in *n* independent binary trials:
 $$P(X = k) = \binom{n}{k} p^k (1-p)^{n-k}$$
 
 **Assumptions assessed:**
-- ✅ Fixed number of trials *n*
-- ✅ Binary outcomes (Make / Miss)
-- ⚠️ Constant probability *p* — partially violated (shot difficulty varies)
-- ⚠️ Independent trials — questionable (hot-hand effects, defensive adjustments)
+-  Fixed number of trials *n*
+-  Binary outcomes (Make / Miss)
+-  Constant probability *p* — partially violated (shot difficulty varies)
+-  Independent trials — questionable (hot-hand effects, defensive adjustments)
 
 ### 2. Bayes' Theorem
 
@@ -358,45 +358,42 @@ Applied in two directions:
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
-curry-shot-analysis/
-│
-├── 📄 README.md                              ← This file
-├── 📊 stephen_curry_shots_2023.csv           ← Raw shot dataset (1,434 records)
-├── 🐍 curry_shots_analysis.py                ← Full Python analysis script
-├── 📝 Curry_Shot_Analysis_Full_Report.docx   ← Comprehensive project report
-│
-└── outputs/
-    ├── section1_overall_stats.txt            ← Descriptive probability output
-    ├── section2_binomial.txt                 ← Binomial probability output
-    ├── section3_conditional_future.txt       ← Forward Bayes output
-    └── section4_conditional_retro.txt        ← Retrospective Bayes output
+curry-shot-bayes/
+├── data/
+│   └── stephen_curry_shots_2023.csv
+├── reports/
+│   ├── Curry_Shot_Analysis_Full_Report.pdf
+│   └── calculate-basketball-scoring-probabilities.pdf
+├── src/
+│   └── curry_shots_analysis.py
+├── .gitignore                 # Ignore .DS_Store, __pycache__/, .ipynb_checkpoints/, venv/
+├── LICEENSE                   # MIT License
+├── README.md                  # Update file paths, extensions (.pdf), and clone URL
+└── requirements.txt           # pandas, numpy, scipy
 ```
 
 ---
 
-## 🚀 Installation & Usage
+##  Installation & Usage
 
 ### Prerequisites
 
 ```bash
-Python 3.8+
-pandas >= 1.3.0
-numpy >= 1.21.0
-scipy >= 1.7.0
+pip install requirements.txt
 ```
 
 ### Setup
 
 ```bash
 # Clone or download the project
-git clone https://github.com/your-username/curry-shot-analysis.git
-cd curry-shot-analysis
+git clone https://github.com/eaamankwah/curry-shot-bayes.git
+cd curry-shot-bayes
 
 # Install dependencies
-pip install pandas numpy scipy
+pandas numpy scipy
 ```
 
 ### Run the Analysis
@@ -430,7 +427,7 @@ p_3pt_given_make = (p_make_given_3pt * p_3pt) / p_make  # 0.4680
 
 ---
 
-## 🏁 Conclusion
+## Conclusion
 
 This project successfully demonstrated the application of three core probabilistic techniques to a real-world NBA shot dataset:
 
@@ -449,7 +446,11 @@ This project successfully demonstrated the application of three core probabilist
 
 ---
 
-## 💎 Value Statement
+A full write-up of the methodology, results framing and business value is available in [Curry Shot Bayesian Report](reports/Curry_Shot_Analysis_Full_Report.pdf).
+
+A summary presentation of the project is available in [Curry Shot Bayesian Presentation](reports/calculate-basketball-scoring-probabilities.pdf).
+
+## Value Statement
 
 This project delivers value across three dimensions:
 
@@ -463,7 +464,7 @@ The Python codebase is **fully extensible** — adaptable to any player, season,
 
 ---
 
-## 📚 References
+## References
 
 | # | Citation |
 |---|---|
@@ -480,9 +481,9 @@ The Python codebase is **fully extensible** — adaptable to any player, season,
 
 ---
 
-## 🔁 Reproducibility
+## Reproducibility
 
-> All statistical computations in this report were produced by a single Python script (`curry_shots_analysis.py`) using only open-source libraries. Results are **fully reproducible** by running the script against the original `stephen_curry_shots_2023.csv` dataset. No manual adjustments were made to any computed probability value.
+> All statistical computations in this report were produced by a single Python script (`src/curry_shots_analysis.py`) using only open-source libraries. Results are **fully reproducible** by running the script against the original `stephen_curry_shots_2023.csv` dataset. No manual adjustments were made to any computed probability value.
 
 ---
 
